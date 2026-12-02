@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+{% from 'bootstrap5/form.html' import render_form %}
+
+{% block content %}
+<div>
+    <b>Please fill out the below form</b>
+</div>
+<br>
+
+{{render_form(form, method='post', form_type='horizontal', extra_classes='p-3 w-50 border p-4 rounded shadow-sm')}}
+{% endblock %}
+
+<!-- <form method="POST" action="/main/onboarding">
+    {{ form.csrf_token }}
+    <div>{{ form.name_first.label}} {{form.name_first}}</div>
+    <div>{{ form.name_last.label}} {{form.name_last}}</div>
+    <div>{{ form.full_address.address_street_1.label}} {{form.full_address.address_street_1}}</div>
+    <div>{{ form.full_address.address_street_2.label}} {{form.full_address.address_street_2}}</div>
+    <div>{{ form.full_address.address_city.label}} {{form.full_address.address_city}}</div>
+    <div>{{ form.full_address.address_state.label}} {{form.full_address.address_state}}</div>
+    <div>{{ form.full_address.address_postal_code.label}} {{form.full_address.address_postal_code}}</div>
+    <div>{{ form.full_address.address_country.label}} {{form.full_address.address_country}}</div>
+    <br>
+    <div>{{ form.dob.label}} {{form.dob}}</div>
+    <div>{{ form.ssn.label}} {{form.ssn}}</div>
+    <div>{{ form.email.label}} {{form.email}}</div>
+    <div>{{ form.phone_number.label}} {{form.phone_number}}</div>
+    <br>
+    <div>{{ form.submit }}</div>
+    
+    
+</form> -->

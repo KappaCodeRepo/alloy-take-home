@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+{% if decision == 'Approved' %}
+<div role="status" class="status status-approved">
+<h1>Congratulations!</h1>
+<p><b>Your account has been created!</b></p>
+</div>
+
+{% elif decision == 'Manual Review' %}
+<div role="status" class="status status-review">
+<h1>Your application has been received and we will follow up!</h1>
+</div>
+
+{% elif decision == 'Denied' %}
+<div role="status" class="status status-denied">
+<h1>We're unable to approve your application at this time</h1>
+<p>If you believe this to be in error please contact us at support@bankx.com</p>
+</div>
+
+{% else %}
+<div>
+<h1>Oops! Something went wrong</h1>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+import os
+
+from flask import Flask
+from alloy.routes import bp
+from flask_bootstrap import Bootstrap5
+
+def create_app(test_config=None):
+    app = Flask(__name__, instance_relative_config=True)
+    app.config.from_mapping(
+        SECRET_KEY='dev',
+        BOOTSTRAP_BTN_STYLE='primary'
+    )
+    bootstrap = Bootstrap5(app)
+
+    if test_config is None:
+        app.config.from_pyfile('config.py', silent=True)
+    else:
+        app.config.from_mapping(test_config)
+
+    @app.route('/hello')
+    def hello():
+        return 'Welcome to Bank X!'
+
+    app.register_blueprint(bp)
+
+    return app

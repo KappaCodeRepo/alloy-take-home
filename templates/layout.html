@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        {% block head %}
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+        {% block styles %}
+            {{ bootstrap.load_css() }}
+            <link rel="stylesheet" href="{{ url_for('static', filename='css/status.css') }}">
+            <style>
+                .ascii-banner {
+            font-family: monospace;
+            line-height: 1.1;
+            white-space: pre;
+            overflow-x: auto;
+                }
+            </style>
+        {% endblock %}
+
+        <title>Bank X Onboarding</title>
+        {% endblock %}
+    </head>
+    <body class="p-3">
+        <br>
+        <pre class="ascii-banner">
+ ███████████                       █████         █████ █████
+░░███░░░░░███                     ░░███         ░░███ ░░███ 
+ ░███    ░███  ██████   ████████   ░███ █████    ░░███ ███  
+ ░██████████  ░░░░░███ ░░███░░███  ░███░░███      ░░█████   
+ ░███░░░░░███  ███████  ░███ ░███  ░██████░        ███░███  
+ ░███    ░███ ███░░███  ░███ ░███  ░███░░███      ███ ░░███ 
+ ███████████ ░░████████ ████ █████ ████ █████    █████ █████
+░░░░░░░░░░░   ░░░░░░░░ ░░░░ ░░░░░ ░░░░ ░░░░░    ░░░░░ ░░░░░                                              
+        </pre>
+        <hr>
+        {% for message in get_flashed_messages() %}
+    <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% block content %}
+    <h3>Click Button to Begin Onboarding</h3>
+<br>
+    <a href="{{ url_for('main.onboarding')}}" class="btn btn-primary btn-lg"> Begin Onboarding </a>
+        {% endblock %}
+
+        {% block scripts %}
+            {{ bootstrap.load_js() }}
+        {% endblock %}
+    </body>
+</html>

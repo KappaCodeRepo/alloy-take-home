@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<title>Home</title>
+
+<h1>BANK X LOGO</h1>
+
+<section class="content">
+    {% for message in get_flashed_messages() %}
+    <div class="flash">{{ message }}</div>
+    {% endfor %}
+    {% block content %}
+    <h3>Click Button to Start Onboarding</h3>
+
+    <a href="{{ url_for('main.onboarding')}}" class="btn">Start</a>
+    {% endblock %}
+</section>

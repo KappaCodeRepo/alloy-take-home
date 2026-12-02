@@ -1,0 +1,19 @@
+.status-approved { --status-color: #1e7e34;}
+.status-review { --status-color: #e07202;}
+.status-denied { --status-color: #c82333;}
+
+.status h1 {
+    color: var(--status-color);
+}
+
+.status hr{
+    border: 0;
+    border-top: 4px solid var(--status-color);
+    opacity: 1;
+    margin: 1rem 0;
+}
+
+.status{
+    border-left: 6px solid var(--status-color);
+    padding-left: 1rem;
+}
